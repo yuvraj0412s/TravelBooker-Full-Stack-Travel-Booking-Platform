@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h4>Booking Details</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Booking ID:</strong> {{ booking.booking_id }}</p>
+            <p><strong>Travel:</strong> {{ booking.travel_option.travel_id }}</p>
+            <p><strong>Route:</strong> {{ booking.travel_option.source }} → {{ booking.travel_option.destination }}</p>
+            <p><strong>Date:</strong> {{ booking.travel_option.departure_datetime|date:"M d, Y H:i" }}</p>
+            <p><strong>Seats:</strong> {{ booking.number_of_seats }}</p>
+            <p><strong>Total:</strong> ₹{{ booking.total_price }}</p>
+            <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+            {% if booking.status == 'confirmed' %}
+            <a href="{% url 'bookings:cancel_booking' booking.booking_id %}" class="btn btn-danger">Cancel Booking</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

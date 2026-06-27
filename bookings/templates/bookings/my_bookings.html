@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Bookings</h2>
+    {% if bookings %}
+        <div class="row">
+            {% for booking in bookings %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>{{ booking.booking_id }}</h5>
+                        <p>{{ booking.travel_option.source }} → {{ booking.travel_option.destination }}</p>
+                        <p>{{ booking.travel_option.departure_datetime|date:"M d, Y H:i" }}</p>
+                        <p>Status: <span class="badge bg-{{ booking.status == 'confirmed' }}success{% if booking.status == 'cancelled' %}danger{% endif %}">{{ booking.get_status_display }}</span></p>
+                        <a href="{% url 'bookings:booking_detail' booking.booking_id %}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No bookings found.</p>
+    {% endif %}
+</div>
+{% endblock %}

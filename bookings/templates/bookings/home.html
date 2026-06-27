@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - {{ block.super }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 mb-4">Find Your Perfect Journey</h1>
+                <p class="lead mb-4">Book flights, trains, and buses with ease. Compare prices and find the best deals.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Form -->
+<div class="container">
+    <div class="search-form">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                {{ form.travel_type.label_tag }}
+                {{ form.travel_type }}
+            </div>
+            <div class="col-md-3">
+                {{ form.source.label_tag }}
+                {{ form.source }}
+            </div>
+            <div class="col-md-3">
+                {{ form.destination.label_tag }}
+                {{ form.destination }}
+            </div>
+            <div class="col-md-2">
+                {{ form.departure_date.label_tag }}
+                {{ form.departure_date }}
+            </div>
+            <div class="col-md-1">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-custom w-100">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Travel Options -->
+<div class="container mt-5">
+    {% if travel_options %}
+    <h2 class="mb-4">
+        <i class="fas fa-route me-2"></i>Available Travel Options
+        <small class="text-muted">({{ page_obj.paginator.count }} results)</small>
+    </h2>
+    
+    <div class="row">
+        {% for travel in travel_options %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card travel-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title">{{ travel.travel_id }}</h5>
+                        <span class="badge bg-primary travel-type-badge">
+                            <i class="fas fa-{% if travel.travel_type == 'flight' %}plane{% elif travel.travel_type == 'train' %}train{% else %}bus{% endif %} me-1"></i>
+                            {{ travel.get_travel_type_display }}
+                        </span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-map-marker-alt text-success me-2"></i>
+                            <strong>{{ travel.source }}</strong>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            <strong>{{ travel.destination }}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>
+                            {{ travel.departure_datetime|date:"M d, Y H:i" }}
+                        </small>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="price-highlight">₹{{ travel.price }}</div>
+                        <small class="text-success">
+                            <i class="fas fa-users me-1"></i>
+                            {{ travel.available_seats }} seats left
+                        </small>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="{% url 'bookings:travel_detail' travel.id %}" class="btn btn-outline-primary btn-sm flex-fill">
+                            <i class="fas fa-info-circle me-1"></i>Details
+                        </a>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'bookings:book_travel' travel.id %}" class="btn btn-custom btn-sm flex-fill">
+                            <i class="fas fa-ticket-alt me-1"></i>Book Now
+                        </a>
+                        {% else %}
+                        <a href="{% url 'accounts:login' %}" class="btn btn-custom btn-sm flex-fill">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login to Book
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% else %}
+    <div class="text-center mt-5">
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <i class="fas fa-search fa-5x text-muted mb-4"></i>
+                <h3>Welcome to TravelBooker</h3>
+                <p class="text-muted">Search for flights, trains, and buses to start your journey.</p>
+                <a href="{% url 'bookings:search_travel' %}" class="btn btn-custom">
+                    <i class="fas fa-search me-1"></i>Start Searching
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

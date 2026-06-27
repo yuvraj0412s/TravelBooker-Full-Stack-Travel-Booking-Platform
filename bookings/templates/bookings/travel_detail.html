@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>{{ travel_option.travel_id }}</h4>
+        </div>
+        <div class="card-body">
+            <h5>{{ travel_option.source }} → {{ travel_option.destination }}</h5>
+            <p>{{ travel_option.departure_datetime|date:"M d, Y H:i" }}</p>
+            <p>Price: ₹{{ travel_option.price }}</p>
+            <p>Available Seats: {{ travel_option.available_seats }}</p>
+            {% if user.is_authenticated and travel_option.available_seats > 0 %}
+            <a href="{% url 'bookings:book_travel' travel_option.id %}" class="btn btn-success">Book Now</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h4>Cancel Booking</h4>
+        </div>
+        <div class="card-body">
+            <p>Are you sure you want to cancel this booking?</p>
+            <p><strong>{{ booking.booking_id }}</strong> - {{ booking.travel_option.source }} → {{ booking.travel_option.destination }}</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, Cancel</button>
+                <a href="{% url 'bookings:booking_detail' booking.booking_id %}" class="btn btn-secondary">No, Keep Booking</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
